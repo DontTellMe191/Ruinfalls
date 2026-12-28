@@ -1,0 +1,14 @@
+name: Ruinfalls Windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --bin horizon-client
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ruinfalls-exe
+          path: target/release/*.exe
