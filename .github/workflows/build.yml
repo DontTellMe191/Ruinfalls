@@ -1,0 +1,16 @@
+name: Build
+on: [push]
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.11
+      - run: pip install pyinstaller customtkinter minecraft-launcher-lib pillow
+      - run: pyinstaller --noconfirm --onefile --windowed --name RuinFallsLauncher --collect-all customtkinter --collect-all minecraft_launcher_lib launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RuinFallsLauncher-Windows
+          path: dist/RuinFallsLauncher.exe
